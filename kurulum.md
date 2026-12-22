@@ -85,3 +85,50 @@ Alıcı Laptop IP: <ALICI_IP>
 ```
 
 Bağlantı sağlandığında `Mesaj yaz >` satırından şifreli mesaj göndermeye başlayabilirsin. Çıkmak için `q` yazıp **Enter**'a basman yeterlidir.
+
+
+
+---
+
+## 4. Güvenlik Duvarı Kuralını Yönetme ve Kapatma (Temizlik)
+
+> **Not:** Aşağıdaki komutların tamamı **PowerShell (Yönetici olarak çalıştır)** üzerinden uygulanmalıdır.
+
+### 4.1. Kuralı Geçici Olarak Devre Dışı Bırak
+Test bittiğinde kuralı silmeden pasife almak için:
+```powershell
+Disable-NetFirewallRule -DisplayName "CryptoSock5050"
+```
+Kapandığını kontrol etmek için:
+```powershell
+Get-NetFirewallRule -DisplayName "CryptoSock5050"
+```
+*(Çıktıda `Enabled : False` görünüyorsa kural devre dışıdır.)*
+
+### 4.2. Kuralı Tekrar Aç (Sunum / Demo İçin)
+Pasife alınan kuralı yeniden aktif etmek için:
+```powershell
+Enable-NetFirewallRule -DisplayName "CryptoSock5050"
+```
+Açıldığını kontrol etmek için:
+```powershell
+Get-NetFirewallRule -DisplayName "CryptoSock5050"
+```
+*(Çıktıda `Enabled : True` görünüyorsa port tekrar açıktır.)*
+
+### 4.3. Kuralı Tamamen Sil (Sunum Sonrası)
+Proje tamamen bittiğinde kuralı sistemden kalıcı olarak kaldırmak için:
+```powershell
+Remove-NetFirewallRule -DisplayName "CryptoSock5050"
+```
+
+### 4.4. Silindiğini Doğrula
+Kuralın sistemde kalmadığından emin olmak için:
+```powershell
+Get-NetFirewallRule -DisplayName "CryptoSock5050"
+```
+**Beklenen Çıktı:**
+```text
+No MSFT_NetFirewallRule objects found with property 'DisplayName' equal to 'CryptoSock5050'.
+```
+*(Kırmızı hata mesajı ile kuralın bulunamadığı dönüyorsa temizlik başarıyla tamamlanmıştır.)*
